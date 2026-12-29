@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Terceira fase — um run",
+  "type": "object",
+  "required": [
+    "seed",
+    "weight_decay",
+    "device",
+    "num_threads",
+    "congelou_leitura",
+    "passos_max",
+    "grok_passo",
+    "colapso_passo",
+    "curva"
+  ],
+  "properties": {
+    "seed": { "type": "integer" },
+    "weight_decay": { "type": "number" },
+    "p": { "type": "integer" },
+    "device": { "enum": ["cpu", "mps"] },
+    "num_threads": { "type": "integer", "const": 1 },
+    "congelou_leitura": { "type": "boolean" },
+    "passos_max": { "type": "integer" },
+    "grok_passo": { "type": ["integer", "null"] },
+    "colapso_passo": { "type": ["integer", "null"] },
+    "curva": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["passo", "acc_train", "acc_test"],
+        "properties": {
+          "passo": { "type": "integer" },
+          "acc_train": { "type": "number" },
+          "acc_test": { "type": "number" },
+          "H_tilde": { "type": ["number", "null"] },
+          "A_fourier_emb": { "type": ["number", "null"] },
+          "A_fourier_logit": { "type": ["number", "null"] },
+          "l2": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}
